@@ -11,6 +11,19 @@ npm start                    # http://127.0.0.1:3000
 
 Env vars: `PORT` (3000), `HOST` (127.0.0.1), `DATA_DIR` (./data).
 
+### With Docker
+
+```bash
+mkdir -p data                # first run on a new machine only
+docker compose up -d --build # http://127.0.0.1:3000
+docker compose logs -f       # follow the logs
+docker compose down          # stop
+```
+
+Uses the same `./data` folder (`db.json` and `books/`) as `npm start`, so you can switch between the two. **Don't run both at once on the same data**: each keeps the database in memory and would overwrite the other's changes.
+
+The same env vars work, from the shell or a `.env` file. Write a relative `DATA_DIR` with a leading `./`. If your user id isn't 1000 (check with `id`), also set `PUID` and `PGID`. After changing the code, run `docker compose up -d --build` again. The container restarts on boot, so it replaces the systemd service below.
+
 ## Multi-device + offline (recommended: Tailscale)
 
 The offline app cache (service worker) only works on **HTTPS or localhost**. Serve it over your tailnet with a real cert:

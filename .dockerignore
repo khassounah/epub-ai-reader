@@ -1,0 +1,10 @@
+# data/ holds your books and API keys: it is mounted at run time, never baked into the image
+data
+node_modules
+.git
+.gitignore
+.dockerignore
+Dockerfile
+compose.yaml
+.env
+*.md

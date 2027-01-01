@@ -1,0 +1,18 @@
+services:
+  reader:
+    build: .
+    image: epub-reader
+    init: true
+    restart: unless-stopped
+    # Run as the owner of ./data, so files stay yours and db.json (mode 600) is readable.
+    user: "${PUID:-1000}:${PGID:-1000}"
+    ports:
+      # Same defaults as `npm start`: only reachable from this machine.
+      - "${HOST:-127.0.0.1}:${PORT:-3000}:3000"
+    volumes:
+      # Same folder `npm start` uses: db.json and books/
+      - type: bind
+        source: ${DATA_DIR:-./data}
+        target: /app/data
+        bind:
+          create_host_path: false
