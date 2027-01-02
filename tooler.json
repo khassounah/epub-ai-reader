@@ -1,0 +1,18 @@
+{
+  "name": "EPUB AI Reader",
+  "description": "Reads EPUB books offline, syncs your place across devices, and chats about the page with AI.",
+  "link": "reader",
+  "type": "compose",
+  "env": {
+    "PORT": "{port}",
+    "HOST": "127.0.0.1",
+    "DATA_DIR": "{data}",
+    "PUID": "{uid}",
+    "PGID": "{gid}"
+  },
+  "backup": {
+    "paths": [
+      "{data}"
+    ]
+  }
+}
